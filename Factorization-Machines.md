@@ -80,15 +80,23 @@
 
 ## 4. FMs VS. SVMs
 #### A. SVM model
-#### 1) Linear kernel
-- d=1인 FM과 동일함
-#### 2) Polynomial kernel
-- FM과 비교하여 두 모델 모두 d=2까지 상호작용들이 nested되어있음
-- 주요한 차이점은 parameterization임.!
+- 1) Linear kernel
+  - d=1인 FM과 동일함
+- 2) Polynomial kernel
+  - FM과 비교하여 두 모델 모두 d=2까지 상호작용들이 nested되어있음
+  - 주요한 차이점은 parameterization임.!
   - SVM의 모든 상호작용항들의 파라미터들은 완전히 독립적임.
   - FM의 경우, 상호작용항의 파라미터들이 factorized되었고 따라서 각 내적들은 서로 종속/중첩되어 있으며, 파라미터를 공유함.
 #### B. Parameter Estimation Under Sparsity
-- 
+- 1) Linear SVM
+  - sparsity하에서 파라미터들에 대해 예측은 되겠지만 경험적인 예측 품질은 일반적으로 낮음.
+- 2) Polynomial SVM
+  - m(x)=2인 케이스에서, 결국 w_u,u^(2)=w_u이고, 이를 통해 결국 모형 방정식은 하나의 추가적인 상호작용항이 있는 linear케이스와 동일
+  - 일반적인 협업필터링 문제에서, 각 상호작용항 파라미터들은 학습 데이터에서 기껏해야 겨우 한 번 정도 출현하기도 하고. 학습데이터에서 한 번도 출현한 적이 없는 케이스가 테스트셋에서 출현하기도 함. --> 이 경우 모든 테스트 셋에 대한 상호작용항 파라미터의 maximum margin solution이 0
+  - 따라서, linear SVM보다 좋은 추정치를 제공할 수없음.
+#### C. Summary
+  - 1) svm의 dense parameterization은 sparse 세팅에서 주어지지 않은 상호작용에 대해서 직접적인 관찰을 필요로 함. (출현!) 이에 반해, FM의 파라미터들은 sparsity 하에서도 잘 추정할 수 있음.
+  - 3) FM의 모형 방정식은 훈련데이터와 독립적임. SVM을 이용한 예측은 훈련데이터 일부(support vector)에 종속적임.
 
 ## 5. FMs vs. OTHER FACTORIZATION MODELS
 
