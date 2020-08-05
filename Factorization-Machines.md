@@ -57,15 +57,29 @@
       - (해석) StarWas와 StarTrek에 대한 target y의 값이 서로 비슷 4점, 5점
     - 따라서, Alice와 StarTrek의 factor 내적은 Alice와 StarWars의 factor내적값과 매우 유사할 것임.
       - ??
+#### 4) Computaion
+- (생략)
+
+#### B. Factorization Machine as Predictors
+- FM은 예측 task들을 위해 응용될 수 있음
+  - Regression
+  - Binary classification
+  - Ranking
+
+#### C. Learning Factorization Machines
+- FM은 선형적으로 계산되는 closed-모델 방정식을 갖고 있음. 따라서 모델파라키터들은 gradient descent methods에 의해 효과적으로 학습될 수 있음
+
+#### D. d-way Factorization Machine
+- 2-way는 손쉽게 d-way로 확장 가능..
+
+#### E. Summary
+- FM들은 모든 피쳐 벡터들 대신에 factorized 상호작용들을 사용하여 모든 가능한 상관 관계들을 모형화함.
+- 이러한 방식은 장점 2가지
+- 1) 큰 희소성 하에서도 상호작용항을 추정 가능. 관측되지 않은 데이터 사이의 상호작용도 일반화 가능
+- 2) 예측, 학습에 대한 시각뿐만 아니라 파라미터의 숫자도 선형화함. 이를 통해 sgd를 이용한 최적화 가능, 다양한 loss func.에서 최적화 가능
 
 ## 4. FMs VS. SVMs
 
 ## 5. FMs vs. OTHER FACTORIZATION MODELS
 
 ## 6. CONCLUSION AND FUTURE WORK
-
-### E. Summary
-- FM들은 모든 피쳐 벡터들 대신에 factorized 상호작용들을 사용하여 모든 가능한 상관 관계들을 모형화함.
-- 이러한 방식은 장점 2가지
-- 1) 큰 희소성 하에서도 상호작용항을 추정 가능. 관측되지 않은 데이터 사이의 상호작용도 일반화 가능
-- 2) 예측, 학습에 대한 시각뿐만 아니라 파라미터의 숫자도 선형화함. 이를 통해 sgd를 이용한 최적화 가능, 다양한 loss func.에서 최적화 가능
