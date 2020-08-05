@@ -27,6 +27,18 @@
 ## 3. FACTORIZATION MACHINES (FM)
 #### A. Factorization Machine Model
 #### 1) Model Equation
+- k는 factorization의 차원을 정의하는 하이퍼 파라미터
+- v_i는 k개의 factor들로 이루어진 i번째 변수를 의미
+- 2-way FM model
+- ㄴ 이 모형의 경우, 단일 예측변수뿐만 아니라 (쌍, 페어의)예측변수와의 상호작용도 잡아낸다.
+- Fm모델은 각 상호작용에 대해 w_i,j라는 모델 파라미터를 있는 그대로 사용하지 않음. 이를 factorize하여 사용함
+- ㄴ 매우 중요한 키 포인트임!
+#### 2) Expressiveness
+- k(factorization의 차원)이 충분히 크다면, positive definite 행렬 W에 대해 W = V * V^t를 만족시키는 행렬 V는 반드시 존재함.
+- ㄴ 이는 k가 충분히 클 경우, 어떠한 상호작용행렬 W도 표현할 수 있음을 나타냄.
+- ㄴ 그럼에도 불구하고 sparse한 세팅에서는 보편적으로 데이터가 충분치 않기 때문에 작은 크기의 k를 선택할 수밖에 없음.
+- ㄴ k를 제한하는 것은 sparsity하에서 행렬간의 상호작용을 향상시키고 일반화를 잘 작동하게 한다..? <<<?
+#### 3) Parameter Estimation Under Sparsity
 
 ## 4. FMs VS. SVMs
 
