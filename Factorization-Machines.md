@@ -114,5 +114,7 @@
   - (1) FM은 SVM과는 달리 엄청난 sparsity 하에서도 파라미터를 추정할 수 있음
   - (2) 모형 방정식은 선형이며 모델 파라미터에만 의존하기 때문에
   - (3) primal에서 직접 최적화될 수 있음.
-
+- FM의 표현성은 다항 SVM들 중 하나와 comparable.
+- PARAFAC과 같은 tensor factorization model들과는 반대로 FM은 실수값 벡터를 다룰수 있는 일반적인 예측변수임.
+- 단지 input feature 벡터에서 적절한 지시값들을 사용함으로써. SOTA의 다른 모델들과 동일하거나 유사함.
 
