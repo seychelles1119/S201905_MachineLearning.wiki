@@ -15,7 +15,9 @@
 ## 2. PREDICTION UNDER SPARSITY
 - 피쳐 튜플 (x^(A), x^(B)) --> x^(A)가 x^(B)보다 높은 순위를 지님을 의미.
 - pairwise 랭킹 관계가 anti-symmetric하기 때문에 오직 positive training instances만 사용해도 충분함.
-
+- 본 논문에서는 x가 매우 sparse한 경우를 다룬다.(즉, 벡터 x의 원소값 x_i들이 대부분 0)
+- m(x) : 피쳐벡터 x에서 0이 아닌 원소의 갯수 --> 해당 변수가 얼마나 sparse한지 대략적으로 파악할 수 있을듯.
+- m^bar_D : training set D에 속하는 모든 x에 대해 m(x)의 평균 --> 학습데이터 내의 평균적인 sparse함을 알 수 있을까.?
 
 ## 3. FACTORIZATION MACHINES (FM)
 
