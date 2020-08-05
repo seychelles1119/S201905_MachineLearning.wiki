@@ -46,8 +46,10 @@
   - Alice(A)와 StarTrek(ST) 사이의 상호작용을 추정하여 영화평점을 예측하고자 한다고 가정.
   - 학습데이터에는 두 변수 x_a와 x_ST가 모두 0이 아닌 경우는 존재하지 않으므로, direct estimate w_A,ST는 0이 될 것임.
   - 하지만 factorized 상호작용 파라미터인 <V_A, V_ST>를 통해 상호작용을 측정할 수 있음.
-    - Bob과 Charlie는 모두 유사한 factor 벡터 V_B, B_C를 가질 것, 이는 두 사람 모두 V_SW(StarWars)와 관련하여 유사한 상호작용을 갖고 있기 때문 --> <V_B, V_SW> =:= <V_C, V_SW>
+    - Bob과 Charlie는 모두 유사한 factor 벡터 V_B, B_C를 가질 것, 이는 두 사람 모두 V_SW(StarWars)와 관련하여 유사한 상호작용을 갖고 있기 때문 
+      - 즉, <V_B, V_SW> =:= <V_C, V_SW>
     - Alice(V_A)는 평점 예측에 있어서 Titanic과 StarWars 두 factor와 상호작용이 다르기 때문에 Charlie와는 다른 factor 벡터를 갖을 것임.
+    - Bob은 StarWars와 StarTrek에 대해 유사한 상호작용을 갖기 때문에, StarTrek과 StarWars의 factor 벡터는 유사할 가능성이 높음.
 
 ## 4. FMs VS. SVMs
 
