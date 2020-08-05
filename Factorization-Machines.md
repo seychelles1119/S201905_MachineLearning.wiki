@@ -48,8 +48,15 @@
   - 하지만 factorized 상호작용 파라미터인 <V_A, V_ST>를 통해 상호작용을 측정할 수 있음.
     - Bob과 Charlie는 모두 유사한 factor 벡터 V_B, B_C를 가질 것, 이는 두 사람 모두 V_SW(StarWars)와 관련하여 유사한 상호작용을 갖고 있기 때문 
       - 즉, <V_B, V_SW> =:= <V_C, V_SW>
+      - (해석) StarWars 영화에 대한 target y의 값이 서로 비슷 4점, 5점
     - Alice(V_A)는 평점 예측에 있어서 Titanic과 StarWars 두 factor와 상호작용이 다르기 때문에 Charlie와는 다른 factor 벡터를 갖을 것임.
+      - (해석) Titanic 영화에 대한 target y의 값이 서로 반대 5점, 1점
+      - (해석) StarWars 영화에 대한 target y의 값이 서로 반대 1점, 5점 
+      - (해석) 따라서 Charlie의 factor 벡터를 이용해서 상호작용을 예측하지 않는다!?
     - Bob은 StarWars와 StarTrek에 대해 유사한 상호작용을 갖기 때문에, StarTrek과 StarWars의 factor 벡터는 유사할 가능성이 높음.
+      - (해석) StarWas와 StarTrek에 대한 target y의 값이 서로 비슷 4점, 5점
+    - 따라서, Alice와 StarTrek의 factor 내적은 Alice와 StarWars의 factor내적값과 매우 유사할 것임.
+      - ??
 
 ## 4. FMs VS. SVMs
 
