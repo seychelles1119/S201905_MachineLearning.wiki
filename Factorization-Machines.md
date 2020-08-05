@@ -1,0 +1,25 @@
+## Abstract
+- svm과 factorization 모델들의 장점을 결합
+- svm과 마찬가지로 어떤 실수값의 피쳐 벡터를 input으로 받아도 잘 동작하는 예측기
+- svm과 다른 점은 factorized parameter를 이용하여 모든 상호작용을 모형화 --> 이를 통해 아주 sparse한 상황에서도 이러한 상호작용을 잘 예측할 수 있는 장점
+- 선형시간 내에서 바로 최적화될 수 있음을 증명할 것임. svm과 달리 dual form에서의 변환이 필요없기 때문에 해를 구할때 support벡터의 도움없이 바로 예측가능
+- 기존의 matrix factorization, SVD++, PITF, FPMC등과 같은 모델이 오직 특정한 input에서만 잘 동작하는 한계. 그러나 FM은 input 데이터를 특정화함으로써 이러한 모형들을 따라갈 수 있음. factorization 모형에 대한 전문지식이 없더라도 FM은 사용하기 쉬움.
+
+
+## 1. INTRODUCTION
+
+## 2. PREDICTION UNDER SPARSITY
+
+## 3. FACTORIZATION MACHINES (FM)
+
+## 4. FMs VS. SVMs
+
+## 5. FMs vs. OTHER FACTORIZATION MODELS
+
+## 6. CONCLUSION AND FUTURE WORK
+
+### E. Summary
+- FM들은 모든 피쳐 벡터들 대신에 factorized 상호작용들을 사용하여 모든 가능한 상관 관계들을 모형화함.
+- 이러한 방식은 장점 2가지
+- 1) 큰 희소성 하에서도 상호작용항을 추정 가능. 관측되지 않은 데이터 사이의 상호작용도 일반화 가능
+- 2) 예측, 학습에 대한 시각뿐만 아니라 파라미터의 숫자도 선형화함. 이를 통해 sgd를 이용한 최적화 가능, 다양한 loss func.에서 최적화 가능
