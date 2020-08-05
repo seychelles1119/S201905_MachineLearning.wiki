@@ -99,5 +99,20 @@
   - 3) FM의 모형 방정식은 훈련데이터와 독립적임. SVM을 이용한 예측은 훈련데이터 일부(support vector)에 종속적임.
 
 ## 5. FMs vs. OTHER FACTORIZATION MODELS
+- FM이 단지 모형에 따라 적합한 input데이터를 사용함으로써 많은 다른 모형들을 모방할 수 있다는 것을 보여줌.
+
+#### A. Matrix and Tensor Factorization
+#### B. SVD++
+#### C. PITF for Tag Recommendation
+#### D. Factorized Personalized Markov Chains (FPMC)
+#### E. Summary
+- PARAFAC 또는 MFare와 같은 표준적인 factorization 모델은 FM과 같은 일반적인 예측 모델이 아님. 
+- 대신 이들은 특징 벡터가 m 부분으로 분할되고 각 부분에서 정확히 하나의 요소가 1이고 나머지는 0임.
 
 ## 6. CONCLUSION AND FUTURE WORK
+- FM은 factorization model의 이점과 SVM의 일반성을 결합
+  - (1) FM은 SVM과는 달리 엄청난 sparsity 하에서도 파라미터를 추정할 수 있음
+  - (2) 모형 방정식은 선형이며 모델 파라미터에만 의존하기 때문에
+  - (3) primal에서 직접 최적화될 수 있음.
+
+
