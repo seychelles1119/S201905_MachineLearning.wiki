@@ -4,6 +4,18 @@
 - 본 논문에서는 비디오 추천을 위한 large-scale 랭킹시스템에 대해 설명할 것임
 - 즉, 현재 시청하고 있는 비디오가 있다는 가정하에 유저가 다음으로 시청할 비디오에 대한 추천을 말하는 것임.
 - 일반적으로 이와같은 추천시스템은 다음의 두가지 스테이지로 설계됨
- - candidate generation
+  - candidate generation
   - ranking <- 본 논문에서 포커싱할 부분
 - 현실 세계애서 large-scale 의 비디오 추천시스템이 마주한 도전은 다음을 포함한다.
+  - 최적화하고자 하는 목표가 모호하거나 혼란스러운 경우가 있음. 가령, 유저가 높은 평점을 주고자 하거나 그들의 친구와 같이 보고 싶은 등의 비디오를 추천하는 것
+  - implicit bias 존재. 예를 들어 단순위 상위 랭크된 비디오를 클릭한 것이 잘못된 시그널을 줄 수 있음
+- 이러한 도전들을 수행하ㅏ기 위해 multitask neural network architecture를 추천시스템에 제안함.
+- Multigate Mixture of Experts를 이용한 Wide & Deep model로 확장시켜 봄.
+- 특별히 multiple opbjective들을 다음의 두 카테고리로 분류함
+  - engagement objectives: user clicks
+  - satisfaction objectives: user liking a video on youtube, leaving a rating on the recommendation
+- 잠재적으로 혼란스러운 objective들을 공유하기 위한 파라미터들을 자동으로 학습하기 위해 MMoE를 사용함.
+- Mixture of Experts architecture는 input layer를 Expert들로 모듈화하며, 각 layer는 input의 다른 측면에 초점을 맞춘다. 
+  - 이것은 여러 가지 modality에서 생성된 복잡한 feature space로부터 학습된 표현을 개선
+  - 그런 다음, 여러 gating network를 사용 --> 각 objective들은 다른 것과 공유하거나 공유하지 않는 Expert를 선택할 수 있음
+
