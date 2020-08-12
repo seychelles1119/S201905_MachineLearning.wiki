@@ -41,11 +41,29 @@
   - 쿼리-비디오의 토픽 매칭에 의해 후보셋을 정하거나 co-watching에 의해 후보셋을 검색해둘 수 있을듯
 #### Ranking
   - 이 부분에 포커싱이됨
-  - 효용성 측면에서 피쳐들간의 관계와 협력성을 학습하기위한 충분한 모델 표현력을 위해 뉴럴넷 architecture를 이용한 대부분의 advanced machine learning technique들을 적용할 것임.
+  - 효용성 측면에서 피쳐들간의 관계와 협력성을 학습하기 위한 
+  - 충분한 모델 표현력을 위해 뉴럴넷 architecture를 이용한 대부분의 advanced machine learning technique들을 적용할 것임.
 
 ### Model Architecture
 #### System Overview
-- 
+- 본 논문에서의 랭킹시스템에서는 유저 피드백의 두가지 타입으로부터 학습
+  - 1) engagement behavior : such as click and watches
+  - 2) satisfaction behavior : such as likes and dismissals
+- multiple objective들에 대한 분류문제와 회귀문제로 모형화
+- point-wise 접근. 왜?
+  - At serving time, point-wise ranking is simple and efficient to scale to a large number of candidates.
+#### Ranking objectives
+- Engagement Objectives
+  - 클릭과 시청과 같은 유저의 행동
+  - 두 태스크 타입으로 예측
+    - binary classfication task: for behaviors such as clicks
+    - regression task: for behaviors related to time spent
+- Satisfaction Objectives
+  - 마찬가지로 두 태스크 타입으로 예측
+    - binary classfication task: clicking like
+    - regression task: rating
+- binary classification의 경우 크로스-엔트로피 손실을 계산, regression 의 경우 제곱 손실을 계산.
+#### 4.3 Modeling Task Relations and Conflicts with Multi-gate Mixture-of-Experts
 
 
 
