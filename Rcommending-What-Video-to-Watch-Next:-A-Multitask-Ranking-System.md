@@ -73,3 +73,18 @@
 - 특별히, selection bias에 contributing하는 피쳐들을 학습한다. 가령 포지션 bias에 대한 position feature. 그리고 나서 메인 모델의 최종 로짓에 추가함.
 ### Experiment Results
 #### 5.4 Discussion 
+##### 5.4.1 Neural Network Model Architecture for Recommendation and Ranking
+- 많은 추천 시스템 연구 논문들은 원래 컴퓨터 비전을 위한 multi-headed attention 자연 언어 처리 및 CNN과 같은 전통적인 기계 학습 응용 프로그램을 위해 설계된 모델 아키텍처를 확장
+- but 본 논문에서는 특정 도메인에서의 representation 학습에 적합한 이러한 모델 아키텍처 중 많은 것들이 다음과 같은 이유로 직접 적용되지 않는다고 생각함
+  - Multimodal feature space: 본 논문의 랭킹시스템은 여러 피쳐 소스에 기반함. 
+  - Scalability and multiple ranking objective: 많은 모델 아키텍처는 feature crosses 또는 sequential information과 같은 한가지 타입의의 정보를 캡처하도록 설계됨. 이들은 일반적으로 하나의 순위 목표를 개선하지만 다른 정보를 손상시킬 수 있음. 게다가, 복잡한 모델 아키텍처의 조합을 본 논문의 시스템에 적용하는 것은 can hardly scale up.
+  - Noisy and locally sparse training data: 본 논문의 시스템은 항목과 쿼리 모두에 대한 임베딩 벡터를 학습해야 함. 그러나 대부분의 sparse한 feature들은 power-law 분포를 따르며 사용자 피드백에 높은 분산을 가지고 있음. 예를 들어, 유저는 본 논문의 시스템에서 캡쳐할 수 없는 약간 다른 컨텍스트가 주어지면 동일한 질의로 추천된 item을 클릭 or 클릭하지 않을 수 있음.
+  - Distributed training with mini-batch stochastic gradient descent: feature 연관성을 알아내기 위해 강력한 표현력을 가진 큰 신경망 모델에 rely on.
+##### 5.4.2 Tradeoff between Effectiveness and Efficiency
+- real-world 랭킹 시스템의 경우, 효율성은 서비스 비용뿐만 아니라 사용자 경험에도 영향을 미침
+- 추천 item 생성의 시간을 크게 증가시키는 복잡한 모델은 사용자 만족도와 live-metric을 감소시킬수 있음. 따라서 일반적으로 학습 데이터에서 단순한 모델 architecture를 선호함. 
+##### 5.4.3 Biases in Training Data
+- 위치 편향 외에도 다른 유형의 편향이 있음
+##### 5.4.4 Evaluation Challenge
+- 대부분 사용자 implicit 피드백을 사용하기 때문에 예측 작업이 얼마나 잘 수행되는지를 나타내는 Offine 평가는 반드시 실질적인 성능으로 이전되는 것은 아님.
+- 사실, 오프라인과 온라인 지표간의 misalignment를 관찰함.
