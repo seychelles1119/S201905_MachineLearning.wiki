@@ -67,5 +67,8 @@
 #### 4.4 Modeling and Removing Position and Selection Biases
 - bias :: 본 논문에서의 랭킹시스템에서는 쿼리가 현재 시청중인 비디오이고, 연관된 비디오 대상 후보군의 경우 리스트의 상단과 가까운 비디오들이 클릭될 확률(가능성)이 높다.
 - 본 논문에서는 이러한 position bias를 제거하는 것도 목표임.
-- 본 논문에서는 두 컴포넌트로 모델 예측을 factorize하
+- 본 논문에서는 두 컴포넌트로 모델 예측을 factorize 함.
+  - main tower --> user-utility component
+  - shallow tower --> bias component
+- 특별히, selection bias에 contributing하는 피쳐들을 학습한다. 가령 포지션 bias에 대한 position feature. 그리고 나서 메인 모델의 최종 로짓에 추가함.
 
