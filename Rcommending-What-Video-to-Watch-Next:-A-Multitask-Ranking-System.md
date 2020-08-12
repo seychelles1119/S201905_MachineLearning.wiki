@@ -44,15 +44,15 @@
   - 효용성 측면에서 피쳐들간의 관계와 협력성을 학습하기 위한 
   - 충분한 모델 표현력을 위해 뉴럴넷 architecture를 이용한 대부분의 advanced machine learning technique들을 적용할 것임.
 
-### Model Architecture
-#### System Overview
+### 4. Model Architecture
+#### 4.1 System Overview
 - 본 논문에서의 랭킹시스템에서는 유저 피드백의 두가지 타입으로부터 학습
   - 1) engagement behavior : such as click and watches
   - 2) satisfaction behavior : such as likes and dismissals
 - multiple objective들에 대한 분류문제와 회귀문제로 모형화
 - point-wise 접근. 왜?
   - At serving time, point-wise ranking is simple and efficient to scale to a large number of candidates.
-#### Ranking objectives
+#### 4.2 Ranking objectives
 - Engagement Objectives
   - 클릭과 시청과 같은 유저의 행동
   - 두 태스크 타입으로 예측
@@ -64,6 +64,8 @@
     - regression task: rating
 - binary classification의 경우 크로스-엔트로피 손실을 계산, regression 의 경우 제곱 손실을 계산.
 #### 4.3 Modeling Task Relations and Conflicts with Multi-gate Mixture-of-Experts
-
-
+#### 4.4 Modeling and Removing Position and Selection Biases
+- bias :: 본 논문에서의 랭킹시스템에서는 쿼리가 현재 시청중인 비디오이고, 연관된 비디오 대상 후보군의 경우 리스트의 상단과 가까운 비디오들이 클릭될 확률(가능성)이 높다.
+- 본 논문에서는 이러한 position bias를 제거하는 것도 목표임.
+- 본 논문에서는 두 컴포넌트로 모델 예측을 factorize하
 
