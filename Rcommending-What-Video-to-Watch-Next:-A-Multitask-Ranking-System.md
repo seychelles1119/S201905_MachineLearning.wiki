@@ -71,4 +71,5 @@
   - main tower --> user-utility component
   - shallow tower --> bias component
 - 특별히, selection bias에 contributing하는 피쳐들을 학습한다. 가령 포지션 bias에 대한 position feature. 그리고 나서 메인 모델의 최종 로짓에 추가함.
-
+### Experiment Results
+#### 5.4 Discussion 
