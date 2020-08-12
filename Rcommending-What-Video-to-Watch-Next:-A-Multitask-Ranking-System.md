@@ -18,4 +18,34 @@
 - Mixture of Experts architecture는 input layer를 Expert들로 모듈화하며, 각 layer는 input의 다른 측면에 초점을 맞춘다. 
   - 이것은 여러 가지 modality에서 생성된 복잡한 feature space로부터 학습된 표현을 개선
   - 그런 다음, 여러 gating network를 사용 --> 각 objective들은 다른 것과 공유하거나 공유하지 않는 Expert를 선택할 수 있음
+- 모형화하고 편향된 학습데이터로부터 selection bias를 줄이기 위해, main model에 shallow tower를 추가하는 것을 제안함.
+  - Wode & Deep model에서 Wide part에 해당함.
+- 이같은 랭킹시스템을 평가하기 위해 효용성 확인을 위한 오프라인, live-experiment를 수행함
+  - 1) multitask learning
+  - 2) removing a common type of selection bias(position bias)
+
+### Related Work
+#### Industrial Recommendation System
+#### Multi-objective Learning for Recommendation Systems
+#### Understanding and modeling Biases in Training Data
+
+### Problem Description
+- Multimodal feature space
+  - 비디오컨텐츠, 썸네일, 오디오 등.
+  - bridging the sematic gap from low-level content features for content filtering
+  - learning from sparse distribution of items for collaborating filtering
+- Scalability
+  - 랭킹시스템은 수십억의 아이템들과 유저들의 현상을 학습해야될뿐만 아니라, 효과적으로 서빙되어야 함.
+#### Candidate Generation
+  - 일단 리콜 용도라고 생각하자.
+  - 쿼리-비디오의 토픽 매칭에 의해 후보셋을 정하거나 co-watching에 의해 후보셋을 검색해둘 수 있을듯
+#### Ranking
+  - 이 부분에 포커싱이됨
+  - 효용성 측면에서 피쳐들간의 관계와 협력성을 학습하기위한 충분한 모델 표현력을 위해 뉴럴넷 architecture를 이용한 대부분의 advanced machine learning technique들을 적용할 것임.
+
+### Model Architecture
+#### System Overview
+- 
+
+
 
