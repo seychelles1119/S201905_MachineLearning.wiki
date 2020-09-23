@@ -21,7 +21,9 @@
     - TOP1 loss는 관련 순위의 상대적 순위의 정규화된 근사값임.
     - 관련있는 item의 상대적인 순위는 다음과 같음 
     - ![스크린샷 2020-09-23 오후 9 53 14](https://user-images.githubusercontent.com/50979948/94015017-467b9b80-fde7-11ea-9d70-cba2f5ac2052.png)
-    - 
+      - 여기서 r_s,j는 '관련없는 item' 표본의 스코어이며, I{ . }는 시그모이드로 근사된 것임\
+      - 관련되지 않은 item의 점수를 0으로 강제하기 위해, 다음의 정규화된 term L_s를 loss에 추가한다. ![스크린샷 2020-09-23 오후 9 58 26](https://user-images.githubusercontent.com/50979948/94015505-ecc7a100-fde7-11ea-9fb0-393171193667.png)
+
 
 
 
