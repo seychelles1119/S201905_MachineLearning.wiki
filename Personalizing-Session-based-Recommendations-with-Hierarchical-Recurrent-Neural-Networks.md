@@ -24,6 +24,12 @@
       - 여기서 r_s,j는 '관련없는 item' 표본의 스코어이며, I{ . }는 시그모이드로 근사된 것임\
       - 관련되지 않은 item의 점수를 0으로 강제하기 위해, 다음의 정규화된 term L_s를 loss에 추가한다. ![스크린샷 2020-09-23 오후 9 58 26](https://user-images.githubusercontent.com/50979948/94015505-ecc7a100-fde7-11ea-9fb0-393171193667.png)
 
+- RNN은 세션-병렬 미니배치로 효율적으로 훈련됨.
+- 각 훈련 단계에서 GRU_ses에 대한 인풋은 세션 배치의 모든 세션의 현재 item ID의 stacked one-hot으로 표현됨.
+- 세션 병렬 매커니즘은 포인터를 미니배치의 모든 세션의 현재 item에 유지시키고, 세션이 종료되면 RNN의 hidden state를 재설정함.
+- 계산 복잡도를 더 줄이기 위해 loss는 현재 item ID 및 negative item 샘플에 대해 계산됨. 특히, 각 세션의 현재 item ID는 positive item으로 사용되고, 나머지 세션의 ID는 loss를 계산할 때 negative item으로 사용됨.
+- 이로 이해서, 명시적인 negative item sampling은 불필요해지고 popularity기반 샘플링이 가능해짐. 
+- 하지만, 유저 identifier는 순수한 세션기반 시나리오를 알 수 없기 때문에 유저가 다른 세션에서 상호 작용하는 positive item에 의해 negative sample이 오염될 가능성이 높음.
 
 
 
