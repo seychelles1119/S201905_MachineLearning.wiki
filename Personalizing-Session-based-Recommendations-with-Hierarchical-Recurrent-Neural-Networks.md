@@ -1,0 +1,24 @@
+
+
+
+
+## MODEL
+
+### Session-based Recurrent Neural Network
+
+- RNN은 세션 내에서 유저의 상호작용을 모델링하는 single-GRU 계층을 기반으로 함.
+- 세션에서 현재 item ID를 입력하는 것으로 간주하며, ID는 세션에서 다음 item이 될 가능도(likelihood)를 나타내는 각 item에 대한 스코어를 출력함.
+  - 각 세션 S_m = {i_m,1  ,  i_m,2  ,  ..  , i_m,Nm}에 대해 RNN은 다음을 계산
+  - s_m,n = GRU_ses(i_m,n, s_m,n-1) , n= 1, ... , N_m -1
+    - 여기서 GRU_ses는 session-level의 GRU이고
+    - s_m,n은 n단계에서의 hidden state (s_m,0 = 0)
+    - i_m,n은 현재 item ID의 one-hot vector임.
+- RNN의 출력은 카탈로그 내의 모든 item에 대한 스코어 r^_m,n이며 이는 세션의 다음 item이 될 가능도(likelihood)를 나타냄(혹은, 이와 동일하게 세션에서의 다음 단계에 대한 관련성을 의미)
+  - r^_m,n = g(s_m,n)  , n = 1,  .. , N_m - 1
+    - 여기서 g( . ) 은 소프트맥스나 하이퍼블릭탄젠트와 같은 비션형 함수임.
+  - 훈련하는 동안 스코어는 loss를 계산하기 위한 세션내에서의 다음 item ID의 one-hot vector에 비교될 수 있음
+  - 네트워크는 훈련할 때, 크로스엔트로피, BPR, TOP1과 같은 여러 순위 loss로 훈련할 수 있으며, 본 논문에서는 TOP1 loss를 고려함.
+    - TOP1 loss는 관련 순위의 상대적 순위의 정규화된 근사값임.
+    - 
+
+
