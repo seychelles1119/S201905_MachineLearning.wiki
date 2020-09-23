@@ -95,6 +95,19 @@
   - RNN : TOP1 loss 함수와 세션 병렬 미니배치를 사용하여 기본 GRU를 모델링함. 동일한 유저로부터의 세션은 서로 독립적으로 RNN에 fedding.
   - RNN Concat : RNN과 동일하지만 동일한 사용자의 세션은 하나의 세션으로 연결됨.
 
+### Results
+
+- 유저 세션의 이벤트가 주어진 경우 알고리즘이 다음 이벤트를 얼마나 잘 예측하는지 평가함.
+- 유저 세션에서 첫번째 이벤트를 다시 추천할 수 있는 경우는 무효화.
+- 리콜, precision, Mean Reciprocal Rank(MRR) 모두 @5에 대해 평가
+  - 리콜의 경우, 해당 item이 상위 5개 item 중 하나인 사례의 비율을 측정
+  - precision의 경우, 추천 목록 상위 5위 위치에서 추천 item의 비율을 측정
+  - MRR의 경우, 해당 item의 상호 순위.
+- 순위에 대한 평가. 윌콕슨부호순위검정 사용.
+- 결과
+![스크린샷 2020-09-24 오전 12 18 43](https://user-images.githubusercontent.com/50979948/94033026-864c7e00-fdfb-11ea-9458-4b79c6ebc0d8.png)
+
+#### Results on XING
 
 
 
