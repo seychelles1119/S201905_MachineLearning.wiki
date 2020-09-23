@@ -19,6 +19,7 @@
   - 훈련하는 동안 스코어는 loss를 계산하기 위한 세션내에서의 다음 item ID의 one-hot vector에 비교될 수 있음
   - 네트워크는 훈련할 때, 크로스엔트로피, BPR, TOP1과 같은 여러 순위 loss로 훈련할 수 있으며, 본 논문에서는 TOP1 loss를 고려함.
     - TOP1 loss는 관련 순위의 상대적 순위의 정규화된 근사값임.
-    - 
+    - 관련있는 item의 상대적인 순위는 다음과 같음 ![스크린샷 2020-09-23 오후 9 53 14](https://user-images.githubusercontent.com/50979948/94015017-467b9b80-fde7-11ea-9d70-cba2f5ac2052.png)
+
 
 
