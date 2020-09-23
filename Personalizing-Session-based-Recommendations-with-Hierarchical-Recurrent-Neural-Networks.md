@@ -31,5 +31,14 @@
 - 이로 이해서, 명시적인 negative item sampling은 불필요해지고 popularity기반 샘플링이 가능해짐. 
 - 하지만, 유저 identifier는 순수한 세션기반 시나리오를 알 수 없기 때문에 유저가 다른 세션에서 상호 작용하는 positive item에 의해 negative sample이 오염될 가능성이 높음.
 
+### Personalized Session-based Hierarchical Recurrent Neural Network
 
+- 본 논문에서의 HRNN은 (1) 유저 세션을 통해 정보를 모델링하고 시간에 따른 유저 관심들의 진화를 트랙킹하기 위해 GRU 레이어를 추가하며, 효율적인 훈련을 위해 강력한 유저 병렬 미니배치 매커니즘을 사용함.
 
+#### Architecture
+
+- 세션 레벨 GRU 외에도 HRNN 모델은 유저 활동 세션을 모델링하기 위해 하나의 유저 레벨 GRU를 추가함(그림1은 HRNN의 그래픽 표현을 보여줌.)
+- 각 단계에서는 RNN에서와 같이 GRU_ses에 recommendation들이 생성됨. 하지만 세션이 종료되면, 유저의 대한 표현은 업데이트 되고.
+- 새로운 세션이 시작되면, GRU_usr의 hidden state는 GRU_ses를 초기화하고 optionally 입력에서 GRU_ses로 전파됨.
+
+![스크린샷 2020-09-23 오후 10 15 15](https://user-images.githubusercontent.com/50979948/94017344-4a5ced00-fdea-11ea-969c-7235d49fd837.png)
