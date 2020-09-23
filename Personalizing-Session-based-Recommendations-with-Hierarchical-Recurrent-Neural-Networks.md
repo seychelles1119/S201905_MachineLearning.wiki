@@ -44,3 +44,9 @@
 ![스크린샷 2020-09-23 오후 10 15 15](https://user-images.githubusercontent.com/50979948/94017344-4a5ced00-fdea-11ea-969c-7235d49fd837.png)
 
 - 각 유저 u는 C^u로 표현되는 세션에 대해 유저레벨 GRU는 세션레벨의 representation들(![스크린샷 2020-09-23 오후 10 21 06](https://user-images.githubusercontent.com/50979948/94018080-22ba5480-fdeb-11ea-9f7e-5875256edfe8.png))을 인풋으로 취함. 
+- 유저레벨 representation c_m은 ![스크린샷 2020-09-23 오후 10 20 50](https://user-images.githubusercontent.com/50979948/94018357-7b89ed00-fdeb-11ea-9f14-dc2459e5f02b.png)으로 업데이트됨. (여기서 c_0 = 0, 즉 null vector)
+- 유저 레벨 GRU에 대한 입력은 세션 레벨 GRU의 마지막 hidden state에 연결됨. 이러한 방식으로, 유저레벨 GRU는 세션을 가로질러 유저의 진화를 추적할 수 있고, 다시 유저들의 흥미를 원할하게 모델링 할 수 있음. 
+- 유저레벨 representation은 세션 전체에 고정되어 있으며 세션이 종료될 경우에만 업데이트된다는 것에 유의.
+
+
+
