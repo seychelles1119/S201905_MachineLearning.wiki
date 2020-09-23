@@ -42,3 +42,5 @@
 - 새로운 세션이 시작되면, GRU_usr의 hidden state는 GRU_ses를 초기화하고 optionally 입력에서 GRU_ses로 전파됨.
 
 ![스크린샷 2020-09-23 오후 10 15 15](https://user-images.githubusercontent.com/50979948/94017344-4a5ced00-fdea-11ea-969c-7235d49fd837.png)
+
+- 각 유저 u는 C^u로 표현되는 세션에 대해 유저레벨 GRU는 세션레벨의 representation들(![스크린샷 2020-09-23 오후 10 21 06](https://user-images.githubusercontent.com/50979948/94018080-22ba5480-fdeb-11ea-9f7e-5875256edfe8.png))을 인풋으로 취함. 
