@@ -46,7 +46,7 @@ Measurements?
   - X_t_hat = tanh( W^(5) x H(4) + W_G^(5) x G_t + b^(5) )  , X_t_hat := predicted tensor.
 
 
-
+#### Evaluation
 
 
 
